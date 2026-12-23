@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
 import { spring } from './animations.js';
+import { Assistant } from './Assistant.jsx';
 import { Brand } from './Brand.jsx';
 
 const LINKS = [
@@ -57,6 +58,7 @@ export function Layout() {
         {error && <p className="alert" role="alert">{error}</p>}
         <Outlet />
       </motion.main>
+      <Assistant />
     </>
   );
 }

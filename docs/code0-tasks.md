@@ -34,3 +34,6 @@ Create `server/tests/workflow.test.js`, following the style of `incidents.test.j
 - Resolving without a summary returns 400
 - Reopening clears `resolvedAt` and keeps the timeline
 - Check: break a rule in `TRANSITIONS` on purpose and confirm a test fails, then restore it
+
+## After tasks 2, 3 and 4
+Update `server/src/assistant/help-guide.md`, so the help assistant knows about notes, filters and the average resolution time.

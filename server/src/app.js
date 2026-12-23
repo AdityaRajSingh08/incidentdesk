@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { errorHandler, notFound } from './middleware/errors.js';
 import { requireAuth } from './middleware/requireAuth.js';
 import { User } from './models/User.js';
+import { assistantRoutes } from './routes/assistantRoutes.js';
 import { authRoutes } from './routes/authRoutes.js';
 import { incidentRoutes } from './routes/incidentRoutes.js';
 import { getStats } from './services/statsService.js';
@@ -21,6 +22,7 @@ app.use('/api/auth', authRoutes);
 // Everything below needs a login.
 app.use('/api', requireAuth);
 app.use('/api/incidents', incidentRoutes);
+app.use('/api/assistant', assistantRoutes);
 app.get('/api/stats', async (req, res) => res.json(await getStats()));
 app.get('/api/users', async (req, res) => {
   res.json({ users: await User.find().select('name').sort('name') });
