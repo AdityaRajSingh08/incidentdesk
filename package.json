@@ -4,7 +4,7 @@
   "private": true,
   "description": "Shared incident tracking for small teams",
   "scripts": {
-    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "install:all": "npm ci && npm ci --prefix server && npm ci --prefix client",
     "dev": "concurrently -n server,client \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "test": "npm test --prefix server"
   },

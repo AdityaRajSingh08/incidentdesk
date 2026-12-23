@@ -4,7 +4,17 @@ A shared place for small teams to report incidents, see who is working on them a
 
 **The problem:** small teams often report outages in chat. Messages get buried, nobody is sure who owns the problem, and the fix is forgotten.
 
-<!-- TODO before submitting: add screenshots here -->
+![Dashboard with active incidents and a spiking signal line](docs/screenshots/dashboard.png)
+
+| Incidents | Incident details |
+|---|---|
+| ![Incident list with search and filters](docs/screenshots/incidents.png) | ![Incident with its status and timeline](docs/screenshots/incident.png) |
+
+| Login, after a wrong password | On a phone |
+|---|---|
+| ![Login page with an error](docs/screenshots/login.png) | <img src="docs/screenshots/phone.png" alt="Dashboard on a phone" width="260"> |
+
+The people and incidents shown are sample data.
 
 ## Features
 
@@ -52,6 +62,7 @@ You need Node.js 22.12 or newer (22 or 24) and MongoDB running on your computer.
    ```
    npm run install:all
    ```
+   This uses `npm ci`. Plain `npm install` can hit an [npm bug](https://github.com/npm/cli/issues/4828) that leaves out a file the tests need.
 2. Copy `server/.env.example` to `server/.env`.
 3. Create a secret and paste it after `JWT_SECRET=` in `server/.env`:
    ```
