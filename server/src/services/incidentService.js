@@ -98,6 +98,17 @@ export async function changeStatus(id, { status, resolutionSummary }, user) {
   return updated.populate(DETAILS);
 }
 
+export async function addNote(id, { message }, user) {
+  // $push adds to the end, so two notes sent together are both kept.
+  const incident = await Incident.findByIdAndUpdate(
+    id,
+    { $push: { timeline: { type: 'note', message, author: user._id } } },
+    { returnDocument: 'after' },
+  );
+  if (!incident) throw new AppError(404, 'Incident not found');
+  return incident.populate(DETAILS);
+}
+
 export async function deleteIncident(id, user) {
   const incident = await Incident.findById(id);
   if (!incident) throw new AppError(404, 'Incident not found');

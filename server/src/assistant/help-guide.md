@@ -33,13 +33,15 @@ There are four levels: Critical, High, Medium and Low. The team decides what eac
 - Only the person who reported an incident can delete it. Deleting is permanent and removes the timeline too.
 
 ## Timeline
-Each incident has a timeline showing when it was reported and every status change, with the person and time. Changes made with "Edit" are not listed.
+Each incident has a timeline showing when it was reported, every status change and every note, with the person and time. Changes made with "Edit" are not listed.
+To add a note, type it under "Add a note" on the incident page and select "Add note". Anyone can add notes, also after the incident is resolved. Notes cannot be edited or deleted.
 
 ## Incidents page
-Shows all incidents, newest first, 10 per page.
+Shows all incidents, newest first, 10 per page. Search by title or affected service, and filter by status or severity. The filters work together, and "Clear" removes them all.
 
 ## Dashboard
 - Shows how many incidents are active (Open or Investigating), the active incidents by severity, and the 5 latest incidents.
+- After an incident has been resolved, it also shows the average time to resolve, measured from report to fix.
 - The moving line is calm normally and spikes orange while a critical incident is active.
 
 ## Not available

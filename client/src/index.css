@@ -210,7 +210,15 @@ button[type='submit']:disabled { opacity: 1; cursor: wait; background-position: 
 .severity-high { --tone: var(--high); }
 .severity-medium { --tone: var(--medium); }
 .severity-low { --tone: var(--low); }
-.incident-severity { font-weight: 650; color: var(--tone); }
+.badge {
+  justify-self: start;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, white);
+  border-radius: 999px;
+}
 .is-open { --tone: var(--alert); }
 .is-investigating { --tone: var(--amber); }
 .is-resolved { --tone: #2f9e80; }
@@ -218,12 +226,30 @@ button[type='submit']:disabled { opacity: 1; cursor: wait; background-position: 
 .status { display: inline-flex; align-items: center; gap: 0.5rem; }
 .status::before { content: ''; width: 10px; height: 10px; background: var(--tone); border-radius: 50%; }
 
+/* Filters and notes */
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+.filters :is(input, select) {
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid #748b8d;
+  border-radius: 10px;
+  transition: border-color 0.25s;
+}
+.filters :is(input, select):hover { border-color: var(--teal); }
+.filters input { flex: 1 1 16rem; min-width: 0; }
+.note-form { margin-bottom: 1.75rem; }
+.note-form .field { margin-bottom: 0.6rem; }
+.note-form .field textarea:not([aria-invalid='true']) { background: var(--surface); }
+.quiet-panel .average { margin-top: 0.75rem; color: #fff; }
+
 /* Incident list */
 .incident-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
 .incident-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5rem 8rem 8rem;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 8rem 8rem;
   align-items: center;
   gap: 1rem;
   padding: 0.95rem 1.25rem 0.95rem 1.6rem;
@@ -413,6 +439,8 @@ dialog .button-row { justify-content: flex-end; }
 
 @media (max-width: 640px) {
   .assistant { right: 1rem; bottom: 1rem; }
+  .filters input { flex-basis: 100%; }
+  .filters select { flex: 1 1 7rem; }
   .topbar { flex-wrap: wrap; gap: 0.5rem 1rem; }
   .topbar-nav { order: 3; width: 100%; margin: 0; }
   .topbar-user { flex: 1; justify-content: flex-end; }

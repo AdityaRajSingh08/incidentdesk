@@ -35,6 +35,8 @@ export const changeStatusSchema = z
     message: 'Describe how it was fixed',
   });
 
+export const addNoteSchema = z.object({ message: text('Note', 1, 2000) });
+
 export const listIncidentsSchema = z.object({
   search: z.string().trim().max(100).optional(),
   status: z.enum(STATUSES).optional(),

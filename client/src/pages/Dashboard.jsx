@@ -7,6 +7,7 @@ import { SeverityBars } from '../components/SeverityBars.jsx';
 import { Signal } from '../components/Signal.jsx';
 import { WorkflowTrack } from '../components/WorkflowTrack.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { formatDuration } from '../format.js';
 import { useApi } from '../hooks/useApi.js';
 
 const ALERT_EVERY_MS = 3500;
@@ -45,7 +46,7 @@ export function Dashboard() {
   if (!stats.data || !recent.data) {
     return <PageState error={stats.error ?? recent.error} onRetry={reload} />;
   }
-  const { active, byStatus, activeBySeverity } = stats.data;
+  const { active, byStatus, activeBySeverity, averageResolutionMs } = stats.data;
   const total = recent.data.total;
 
   return (
@@ -68,6 +69,9 @@ export function Dashboard() {
               {byStatus.open} open, {byStatus.investigating} being investigated, {byStatus.resolved} resolved.
               {critical > 0 && ` ${critical} critical.`}
             </p>
+          )}
+          {averageResolutionMs !== null && (
+            <p className="average">Average time to resolve: <strong>{formatDuration(averageResolutionMs)}</strong></p>
           )}
         </div>
         <Signal alertCount={alertCount} />

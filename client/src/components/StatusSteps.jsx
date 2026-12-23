@@ -1,11 +1,9 @@
 import { motion } from 'motion/react';
-import { capitalize } from '../format.js';
+import { STATUSES, capitalize } from '../format.js';
 import { spring } from './animations.js';
 
-const STEPS = ['open', 'investigating', 'resolved'];
-
 export function StatusSteps({ status }) {
-  const current = STEPS.indexOf(status);
+  const current = STATUSES.indexOf(status);
 
   return (
     <div className={`steps is-${status}`}>
@@ -13,12 +11,12 @@ export function StatusSteps({ status }) {
         <motion.div
           className="steps-fill"
           initial={{ scaleX: 0 }}
-          animate={{ scaleX: current / (STEPS.length - 1) }}
+          animate={{ scaleX: current / (STATUSES.length - 1) }}
           transition={{ ...spring, stiffness: 90 }}
         />
       </div>
       <ol>
-        {STEPS.map((step, index) => (
+        {STATUSES.map((step, index) => (
           <li
             key={step}
             className={index <= current ? 'reached' : ''}

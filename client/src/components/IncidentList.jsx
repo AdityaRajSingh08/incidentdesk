@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { capitalize, formatDate } from '../format.js';
+import { formatDate } from '../format.js';
 import { riseIn, staggerChildren } from './animations.js';
+import { SeverityBadge } from './SeverityBadge.jsx';
 import { StatusLabel } from './StatusLabel.jsx';
 
 export function IncidentList({ incidents }) {
@@ -14,7 +15,7 @@ export function IncidentList({ incidents }) {
               <strong>{incident.title}</strong>
               <span className="muted">{incident.service} · {formatDate(incident.createdAt)}</span>
             </span>
-            <span className="incident-severity">{capitalize(incident.severity)}</span>
+            <SeverityBadge severity={incident.severity} />
             <StatusLabel status={incident.status} />
             <span className="incident-assignee">{incident.assignee?.name ?? 'Unassigned'}</span>
           </Link>

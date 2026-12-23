@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router';
+import { IncidentFilters } from '../components/IncidentFilters.jsx';
 import { IncidentList } from '../components/IncidentList.jsx';
 import { PageState } from '../components/PageState.jsx';
 import { useApi } from '../hooks/useApi.js';
@@ -24,6 +25,7 @@ export function Incidents() {
         <Link to="/incidents/new" className="button">Report incident</Link>
       </div>
 
+      <IncidentFilters />
       {!data && <PageState error={error} onRetry={reload} />}
       {data && data.items.length === 0 && (
         <div className="empty">
@@ -33,7 +35,7 @@ export function Incidents() {
       )}
       {data && data.items.length > 0 && (
         <div aria-busy={loading}>
-          <IncidentList key={query} incidents={data.items} />
+          <IncidentList incidents={data.items} />
           {data.pages > 1 && (
             <nav className="pager" aria-label="Pages">
               <button type="button" className="button-plain" disabled={data.page === 1} onClick={() => goToPage(data.page - 1)}>

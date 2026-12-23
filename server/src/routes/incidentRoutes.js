@@ -1,9 +1,10 @@
 import { Router } from 'express';
 import { isValidObjectId } from 'mongoose';
-import { changeStatus, create, get, list, remove, update } from '../controllers/incidentController.js';
+import { addNote, changeStatus, create, get, list, remove, update } from '../controllers/incidentController.js';
 import { validateBody, validateQuery } from '../middleware/validate.js';
 import { AppError } from '../utils/AppError.js';
 import {
+  addNoteSchema,
   changeStatusSchema,
   createIncidentSchema,
   listIncidentsSchema,
@@ -22,4 +23,5 @@ incidentRoutes.post('/', validateBody(createIncidentSchema), create);
 incidentRoutes.get('/:id', get);
 incidentRoutes.patch('/:id', validateBody(updateIncidentSchema), update);
 incidentRoutes.patch('/:id/status', validateBody(changeStatusSchema), changeStatus);
+incidentRoutes.post('/:id/notes', validateBody(addNoteSchema), addNote);
 incidentRoutes.delete('/:id', remove);

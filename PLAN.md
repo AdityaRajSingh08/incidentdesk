@@ -111,13 +111,7 @@ Codes: 400 invalid input, 401 not logged in, 403 not allowed, 404 not found, 409
 
 ## 10. Code0 tasks (Aditya does these personally)
 
-These five pieces are left for Code0. For each, save the prompt, a screenshot, what was checked and the result in `docs/code0-log.md`.
-
-1. **Understanding:** ask it to explain the request path, then check that against the code
-2. **API:** build the add-note endpoint
-3. **Component:** build the severity badge and incident filter bar
-4. **Database:** build the average-resolution-time aggregation
-5. **Testing or debugging:** write the status workflow tests and fix what they reveal
+Three uses, with exact prompts in `docs/code0-tasks.md`: understanding the login, a security review, and writing a test. Record each in `docs/code0-log.md`.
 
 The log must describe what really happened, including wrong suggestions.
 
@@ -126,11 +120,11 @@ The log must describe what really happened, including wrong suggestions.
 | When | Work | Done when |
 |---|---|---|
 | 24 Dec, morning | Install and try Code0; project setup, database, auth | Login works through the API |
-| 24 Dec, afternoon | Incident API and workflow; Code0 tasks 1 and 2 | All API routes respond correctly |
+| 24 Dec, afternoon | Incident API and workflow | All API routes respond correctly |
 | 24 Dec, evening | React setup, login pages, incident list | Can log in and see incidents |
-| 25 Dec, morning | Detail, form and timeline; Code0 task 3 | Full workflow works in the browser |
-| 25 Dec, afternoon | Dashboard, styling; Code0 task 4 | All must-have features work |
-| 25 Dec, evening | Tests and bug fixes; Code0 task 5 | All tests pass; **no new features after this** |
+| 25 Dec, morning | Detail, form and timeline | Full workflow works in the browser |
+| 25 Dec, afternoon | Dashboard, styling; Code0 tasks 1-3 | All must-have features work |
+| 25 Dec, evening | Tests and bug fixes | All tests pass; **no new features after this** |
 | 26 Dec, 8-10 AM | README, screenshots, fresh-clone check | Works by following the README only |
 | 26 Dec, 10-12 | Explanation practice, final check, submit | Link sent |
 
@@ -158,7 +152,7 @@ If we fall behind, cut in this order: deployment, CSV export, help chatbot, pagi
 
 Answers questions about using IncidentDesk, such as "How do I resolve an incident?" or "Who can delete one?"
 
-- **Start:** 25 Dec afternoon, once Code0 tasks 2-4 are done. If it is not working by that evening, leave it out.
+- **Start:** 25 Dec afternoon, once the must-have features are done. If it is not working by that evening, leave it out.
 - **Screen:** a chat panel that slides in from the corner, in the same style as the app
 - **Route:** `POST /api/assistant`, login required, with a limit on message length and on messages per user
 - **Knowledge:** one help guide stored in the project and sent with each question. It says so when the guide has no answer.
