@@ -13,7 +13,7 @@ import { useApi } from '../hooks/useApi.js';
 export function IncidentDetail() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { data, error, reload, setData } = useApi(`/incidents/${id}`);
+  const { data, error, reload, setData } = useApi(`/incidents/${id}`, { live: true });
 
   if (!data) return <PageState error={error} onRetry={reload} />;
   const { incident } = data;

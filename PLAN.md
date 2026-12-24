@@ -17,7 +17,8 @@ IncidentDesk is one shared place to report an incident, assign it, follow its pr
 4. Status workflow: open -> investigating -> resolved, with reopening (resolved -> investigating)
 5. Timeline on each incident: status changes are recorded automatically, and users add notes
 6. Search, filter by status and severity, pagination
-7. Dashboard: open count, count by severity, average time to resolve
+7. Dashboard: open count, count by severity, average time to resolve, 14-day activity chart
+8. Added after the first version: drag-and-drop board, Ctrl+K search, live updates, dark mode, sample data
 
 **After the must-haves:** help chatbot (section 14)
 
@@ -49,7 +50,7 @@ client/src/
   api/          one fetch wrapper
   components/   reusable UI
   context/      logged-in user
-  pages/        Login, Register, Dashboard, Incidents, IncidentDetail, IncidentForm
+  pages/        Login, Register, Dashboard, Board, Incidents, IncidentDetail, IncidentForm
 server/src/
   config/       environment and database
   models/       User, Incident
@@ -158,5 +159,5 @@ Answers questions about using IncidentDesk, such as "How do I resolve an inciden
 - **Knowledge:** one help guide stored in the project and sent with each question. It says so when the guide has no answer.
 - **Not included:** reading or changing incidents, or saving conversations
 - **API key:** Aditya creates it and puts it in `server/.env`. It never reaches the browser or GitHub.
-- **Without a key:** the chat button is hidden and the rest of the app works, so Frigga can run the project without one
+- **Without a key:** the assistant gives ready-made answers chosen by matching words, so it always works and costs nothing
 - **Tests:** login required, empty and too-long messages, AI service unavailable. Tests use a fake AI reply, so they cost nothing.

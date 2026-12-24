@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync } from 'node:fs';
+import { findQuickAnswer } from '../assistant/quickAnswers.js';
 import { AppError } from '../utils/AppError.js';
 
 const MODEL = 'claude-opus-5-6';
@@ -18,8 +19,8 @@ ${helpGuide}
 - Write plain text without Markdown, because the chat window shows it exactly as written.
 - Reply in the language the person used, but keep button and page names in English as they appear on screen.`;
 
-// The rest of the app works without this, so it is only on when it has been set up.
-export function isAssistantEnabled() {
+// Claude is paid and optional. Without it, questions get ready-made answers instead.
+export function usesAI() {
   return Boolean(process.env.ANTHROPIC_API_KEY) || process.env.ASSISTANT_ENABLED === 'true';
 }
 
@@ -31,9 +32,7 @@ function getClient() {
 }
 
 export async function askAssistant(messages) {
-  if (!isAssistantEnabled()) {
-    throw new AppError(503, 'The help assistant is not set up');
-  }
+  if (!usesAI()) return findQuickAnswer(messages.at(-1).content);
 
   let response;
   try {

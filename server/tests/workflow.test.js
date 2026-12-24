@@ -99,6 +99,36 @@ describe('notes', () => {
   });
 });
 
+it('lists the most recently fixed incident first when showing resolved ones', async () => {
+  const older = id;
+  const newer = await report();
+  for (const incidentId of [newer, older]) {
+    id = incidentId;
+    await moveTo('investigating');
+    await resolve();
+  }
+  const { items } = (await agent.get('/api/incidents?status=resolved')).body;
+  expect(items.map((item) => item.id)).toEqual([older, newer]);
+});
+
+it('counts incidents per day in the timezone of the reader', async () => {
+  const activity = async (timezone) => (await agent.get('/api/stats').query({ timezone })).body.activity;
+  // 20:00 UTC yesterday is already today in India (UTC+5:30).
+  const today = new Date().toISOString().slice(0, 10);
+  const eveningBefore = new Date(Date.parse(today) - 4 * 60 * 60 * 1000);
+  const yesterday = eveningBefore.toISOString().slice(0, 10);
+  await Incident.collection.updateMany({}, { $set: { createdAt: eveningBefore } });
+
+  const inUtc = await activity('UTC');
+  expect(inUtc).toHaveLength(14);
+  expect(inUtc.at(-1)).toEqual({ date: today, reported: 0, resolved: 0 });
+  expect(inUtc.find((day) => day.date === yesterday).reported).toBe(1);
+
+  const inIndia = await activity('Asia/Kolkata');
+  expect(inIndia.find((day) => day.date === today).reported).toBe(1);
+  expect((await agent.get('/api/stats?timezone=Mars/Base')).status).toBe(400);
+});
+
 it('averages the time to resolve, using resolved incidents only', async () => {
   const average = async () => (await agent.get('/api/stats')).body.averageResolutionMs;
   expect(await average()).toBeNull();

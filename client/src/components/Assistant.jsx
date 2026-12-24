@@ -12,11 +12,10 @@ const SUGGESTIONS = ['How do I resolve an incident?', 'Who can delete an inciden
 
 export function Assistant() {
   const { data } = useApi('/assistant');
-  // Hidden when the server has no access to Claude.
-  return data?.enabled ? <AssistantChat /> : null;
+  return data && <AssistantChat ai={data.ai} />;
 }
 
-function AssistantChat() {
+function AssistantChat({ ai }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
@@ -91,7 +90,10 @@ function AssistantChat() {
             <div className="assistant-messages" role="log" aria-live="polite" tabIndex={0} aria-label="Conversation">
               {messages.length === 0 && !thinking && (
                 <>
-                  <p>Ask anything about using IncidentDesk. Answers come from AI and can be wrong.</p>
+                  <p>
+                    Ask anything about using IncidentDesk.{' '}
+                    {ai ? 'Answers come from AI and can be wrong.' : 'You get ready-made answers from the help guide.'}
+                  </p>
                   <div className="assistant-suggestions">
                     {SUGGESTIONS.map((suggestion, index) => (
                       <motion.button

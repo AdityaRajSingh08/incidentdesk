@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import request from 'supertest';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../src/app.js';
 
 // A stand-in for the Claude API, so these tests are free and need no key.
@@ -106,10 +106,32 @@ it('limits how many questions one person can ask', async () => {
   expect(res.body.error.message).toMatch(/10 minutes/);
 });
 
-it('is off when it has not been set up', async () => {
-  expect((await agent.get('/api/assistant')).body).toEqual({ enabled: true });
-  vi.stubEnv('ANTHROPIC_API_KEY', '');
-  expect((await agent.get('/api/assistant')).body).toEqual({ enabled: false });
-  expect((await ask(question('Hi'))).status).toBe(503);
-  vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
+describe('without access to Claude', () => {
+  beforeEach(() => vi.stubEnv('ANTHROPIC_API_KEY', ''));
+  afterEach(() => vi.stubEnv('ANTHROPIC_API_KEY', 'test-key'));
+
+  it('says which kind of answers it gives', async () => {
+    expect((await agent.get('/api/assistant')).body).toEqual({ ai: false });
+    vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
+    expect((await agent.get('/api/assistant')).body).toEqual({ ai: true });
+  });
+
+  it.each([
+    ['How do I resolve an incident?', /Mark as resolved/],
+    ['Who can delete an incident?', /Only the person who reported/],
+    ['What do the severities mean?', /Critical: a main service is down/],
+    ['how to reopen a resolved incident', /Reopen incident/],
+    ['How do I create an account?', /Create an account/],
+    ['how can i create new incident', /Report incident/],
+    ['HOW TO ADD A NOTE??', /Add a note/],
+    ['what does high mean', /High: an important feature/],
+    ['hi', /^Hello/],
+    ['What is the capital of France?', /do not have an answer/],
+    ['\u0928\u092e\u0938\u094d\u0924\u0947', /do not have an answer/],
+  ])('answers "%s" from the ready-made answers', async (text, expected) => {
+    const res = await ask(question(text));
+    expect(res.status).toBe(200);
+    expect(res.body.reply).toMatch(expected);
+    expect(received).toBeUndefined();
+  });
 });

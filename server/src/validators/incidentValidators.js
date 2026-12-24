@@ -37,6 +37,19 @@ export const changeStatusSchema = z
 
 export const addNoteSchema = z.object({ message: text('Note', 1, 2000) });
 
+function isTimezone(value) {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const statsSchema = z.object({
+  timezone: z.string().max(60).refine(isTimezone, 'Use a timezone such as Asia/Kolkata').default('UTC'),
+});
+
 export const listIncidentsSchema = z.object({
   search: z.string().trim().max(100).optional(),
   status: z.enum(STATUSES).optional(),

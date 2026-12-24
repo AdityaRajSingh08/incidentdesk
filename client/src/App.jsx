@@ -3,6 +3,7 @@ import { AuthLayout } from './components/AuthLayout.jsx';
 import { Layout } from './components/Layout.jsx';
 import { GuestOnly, RequireLogin } from './components/RouteGuards.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import { Board } from './pages/Board.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
 import { IncidentDetail } from './pages/IncidentDetail.jsx';
 import { EditIncident, NewIncident } from './pages/IncidentForm.jsx';
@@ -38,6 +39,7 @@ export function App() {
       <Route element={<RequireLogin />}>
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
+          <Route path="/board" element={<Board />} />
           <Route path="/incidents" element={<Incidents />} />
           <Route path="/incidents/new" element={<NewIncident />} />
           <Route path="/incidents/:id" element={<IncidentDetail />} />

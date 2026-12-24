@@ -34,10 +34,13 @@ export async function listIncidents({ search, status, severity, page, limit }) {
     filter.$or = [{ title: pattern }, { service: pattern }];
   }
 
+  // Newest first. For resolved incidents that means the most recently fixed.
+  const newest = status === 'resolved' ? 'resolvedAt' : 'createdAt';
+
   const [items, total] = await Promise.all([
     Incident.find(filter)
       .select('-timeline -description')
-      .sort({ createdAt: -1, _id: -1 })
+      .sort({ [newest]: -1, _id: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .populate(PEOPLE),

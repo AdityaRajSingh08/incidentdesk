@@ -23,10 +23,11 @@ There are four levels: Critical, High, Medium and Low. The team decides what eac
 
 ## Status
 - An incident moves from Open to Investigating to Resolved. Steps cannot be skipped.
-- To start, open the incident and select "Start investigating".
+- The quickest way is the Board page: drag a card to the next column, or use the button on the card.
+- You can also do it on the incident page. To start, open the incident and select "Start investigating".
 - To resolve it, describe the fix under "How was it fixed?" and select "Mark as resolved". The description is required.
 - To reopen a resolved incident, select "Reopen incident". It returns to Investigating, and its history is kept.
-- If a message says someone else just changed the incident, reload the page and try again.
+- If a message says someone else just changed the incident, wait a moment and try again.
 
 ## Editing, assigning and deleting
 - Anyone can edit an incident or change who it is assigned to: open it and select "Edit".
@@ -36,13 +37,26 @@ There are four levels: Critical, High, Medium and Low. The team decides what eac
 Each incident has a timeline showing when it was reported, every status change and every note, with the person and time. Changes made with "Edit" are not listed.
 To add a note, type it under "Add a note" on the incident page and select "Add note". Anyone can add notes, also after the incident is resolved. Notes cannot be edited or deleted.
 
+## Board
+Shows incidents in three columns: Open, Investigating and Resolved. Drag a card to the next column to change its status. While dragging, the column that accepts the card is outlined. On a phone, use the button on the card. Resolving asks how the incident was fixed. The Resolved column shows the 5 most recently fixed, with a link to all of them.
+
+## Search and commands
+Press Ctrl+K (Cmd+K on a Mac) or select "Search" at the top. Type to find an incident, open a page, report an incident, change the theme or log out. Use the arrow keys and Enter to choose, and Escape to close.
+
+## Dark mode
+Select the half-filled circle at the top of the page to switch between light and dark. The choice is remembered in that browser.
+
+## Live updates
+Pages refresh by themselves about every 10 seconds, so there is no need to reload. "Reconnecting" means the last refresh failed; it keeps trying.
+
 ## Incidents page
-Shows all incidents, newest first, 10 per page. Search by title or affected service, and filter by status or severity. The filters work together, and "Clear" removes them all.
+Shows all incidents, newest first, 10 per page. When filtered to Resolved, the most recently fixed come first. Search by title or affected service, and filter by status or severity. The filters work together, and "Clear" removes them all.
 
 ## Dashboard
 - Shows how many incidents are active (Open or Investigating), the active incidents by severity, and the 5 latest incidents.
 - After an incident has been resolved, it also shows the average time to resolve, measured from report to fix.
+- The chart shows how many incidents were reported and resolved on each of the last 14 days. Point at a day for its numbers, or select "Show as a table".
 - The moving line is calm normally and spikes orange while a critical incident is active.
 
 ## Not available
-Email or phone alerts, file uploads, separate teams, admin roles and live updates. Reload the page to see other people's changes.
+Email or phone alerts, file uploads, separate teams and admin roles.

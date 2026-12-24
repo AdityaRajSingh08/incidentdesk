@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { ActivityChart } from '../components/ActivityChart.jsx';
 import { CountUp } from '../components/CountUp.jsx';
 import { IncidentList } from '../components/IncidentList.jsx';
+import { LiveBadge } from '../components/LiveBadge.jsx';
 import { PageState } from '../components/PageState.jsx';
 import { SeverityBars } from '../components/SeverityBars.jsx';
 import { Signal } from '../components/Signal.jsx';
@@ -11,6 +13,8 @@ import { formatDuration } from '../format.js';
 import { useApi } from '../hooks/useApi.js';
 
 const ALERT_EVERY_MS = 3500;
+// Days on the chart start at midnight where the reader is.
+const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 function greeting(hour = new Date().getHours()) {
   if (hour >= 5 && hour < 12) return 'Good morning';
@@ -33,8 +37,8 @@ function useRepeatingAlert(active) {
 
 export function Dashboard() {
   const { user } = useAuth();
-  const stats = useApi('/stats');
-  const recent = useApi('/incidents?limit=5');
+  const stats = useApi(`/stats?timezone=${encodeURIComponent(timezone)}`, { live: true });
+  const recent = useApi('/incidents?limit=5', { live: true });
   const critical = stats.data?.activeBySeverity.critical ?? 0;
   const alertCount = useRepeatingAlert(critical > 0);
 
@@ -46,13 +50,13 @@ export function Dashboard() {
   if (!stats.data || !recent.data) {
     return <PageState error={stats.error ?? recent.error} onRetry={reload} />;
   }
-  const { active, byStatus, activeBySeverity, averageResolutionMs } = stats.data;
+  const { active, byStatus, activeBySeverity, averageResolutionMs, activity } = stats.data;
   const total = recent.data.total;
 
   return (
     <>
       <div className="page-head">
-        <h1>{greeting()}, {user.name}</h1>
+        <h1>{greeting()}, {user.name} <LiveBadge stale={stats.stale || recent.stale} /></h1>
         <Link to="/incidents/new" className="button">Report incident</Link>
       </div>
 
@@ -91,6 +95,8 @@ export function Dashboard() {
           <section>
             <h2 className="section-title">Active by severity</h2>
             <SeverityBars counts={activeBySeverity} />
+            <h2 className="section-title">Last 14 days</h2>
+            <ActivityChart activity={activity} />
           </section>
         </div>
       )}

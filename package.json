@@ -6,6 +6,7 @@
   "scripts": {
     "install:all": "npm ci && npm ci --prefix server && npm ci --prefix client",
     "dev": "concurrently -n server,client \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
     "test": "npm test --prefix server"
   },
   "devDependencies": {

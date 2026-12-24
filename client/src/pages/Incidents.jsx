@@ -9,7 +9,7 @@ export function Incidents() {
   // filtered list can be bookmarked, shared and reached with the back button.
   const [params, setParams] = useSearchParams();
   const query = params.toString();
-  const { data, error, loading, reload } = useApi(`/incidents${query ? `?${query}` : ''}`);
+  const { data, error, loading, reload } = useApi(`/incidents${query ? `?${query}` : ''}`, { live: true });
   const filtered = ['search', 'status', 'severity'].some((name) => params.get(name));
 
   function goToPage(page) {

@@ -1,9 +1,17 @@
 export const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 export const STATUSES = ['open', 'investigating', 'resolved'];
 
+// The one step each status can take. The server enforces the same rule.
+export const NEXT_STEP = {
+  open: { to: 'investigating', label: 'Start investigating' },
+  investigating: { to: 'resolved', label: 'Mark as resolved' },
+  resolved: { to: 'investigating', label: 'Reopen' },
+};
+
 const dateTime = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
 export const formatDate = (value) => dateTime.format(new Date(value));
+
 // For example "2 h 15 min" or "3 d 4 h".
 export function formatDuration(ms) {
   const minutes = Math.round(ms / 60000);
