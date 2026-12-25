@@ -2,7 +2,7 @@ const isTest = process.env.NODE_ENV === 'test';
 
 // Tests always use their own database and never read the development one.
 const testDefaults = {
-  MONGODB_URI: process.env.MONGODB_URI_TEST ?? 'mongodb://127.0.0.1:27017/incidentdesk_test',
+  MONGODB_URI: process.env.MONGODB_URI_TEST ?? 'mongodb://127.0.0.1:27017/steadyline_test',
   JWT_SECRET: 'test-only-secret-that-is-long-enough-to-pass',
 };
 

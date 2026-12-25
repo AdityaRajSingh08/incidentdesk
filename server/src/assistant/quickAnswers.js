@@ -73,8 +73,8 @@ const TOPICS = [
     answer: 'Select "Report incident" on the Dashboard, Board or Incidents page. Fill in the title, affected service, severity and what happened. It starts as Open.',
   },
   {
-    words: ['incidentdesk', 'app', 'platform', 'website', 'purpose', 'about'],
-    answer: 'IncidentDesk is a shared place for a team to report problems, follow their progress and keep a record of each fix.',
+    words: ['steadyline', 'app', 'platform', 'website', 'purpose', 'about'],
+    answer: 'Steadyline is a shared place for a team to report problems, follow their progress and keep a record of each fix.',
   },
   {
     words: ['hi', 'hello', 'hey', 'help', 'thank'],

@@ -1,6 +1,6 @@
-# IncidentDesk help guide
+# Steadyline help guide
 
-IncidentDesk is a shared place for a team to report incidents (something broken or not working), follow their progress and keep a record of the fix. Everyone who logs in sees the same incidents.
+Steadyline is a shared place for a team to report incidents (something broken or not working), follow their progress and keep a record of the fix. Everyone who logs in sees the same incidents.
 
 ## Accounts
 - Create an account from the "Create an account" link on the login page. A name, an email address and a password of at least 8 characters are needed.

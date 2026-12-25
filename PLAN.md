@@ -1,4 +1,4 @@
-# IncidentDesk: project plan
+# Steadyline: project plan
 
 Hard deadline: **26 Dec, 7:55 PM IST**. Our target: **submit by 26 Dec, 12 noon**, leaving about 8 hours of buffer.
 
@@ -6,7 +6,7 @@ Hard deadline: **26 Dec, 7:55 PM IST**. Our target: **submit by 26 Dec, 12 noon*
 
 Small teams report outages in chat. Messages get buried, nobody is sure who owns the problem, and there is no record of how it was fixed.
 
-IncidentDesk is one shared place to report an incident, assign it, follow its progress and see how long fixes take. It also suits Frigga Cloud, whose focus is cloud and DevOps.
+Steadyline is one shared place to report an incident, assign it, follow its progress and see how long fixes take. It also suits Frigga Cloud, whose focus is cloud and DevOps.
 
 ## 2. Scope
 
@@ -151,7 +151,7 @@ If we fall behind, cut in this order: deployment, CSV export, help chatbot, pagi
 
 ## 14. Help chatbot
 
-Answers questions about using IncidentDesk, such as "How do I resolve an incident?" or "Who can delete one?"
+Answers questions about using Steadyline, such as "How do I resolve an incident?" or "Who can delete one?"
 
 - **Start:** 25 Dec afternoon, once the must-have features are done. If it is not working by that evening, leave it out.
 - **Screen:** a chat panel that slides in from the corner, in the same style as the app

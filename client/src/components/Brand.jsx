@@ -16,7 +16,7 @@ export function Brand() {
           transition={{ duration: 0.9, ease: 'easeInOut' }}
         />
       </svg>
-      IncidentDesk
+      Steadyline
     </span>
   );
 }

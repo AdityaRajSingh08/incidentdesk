@@ -1,4 +1,4 @@
-# IncidentDesk
+# Steadyline
 
 A shared place for small teams to report incidents, see who is working on them and keep a record of how they were fixed.
 
@@ -102,7 +102,7 @@ Open http://localhost:5173 and create an account. If the page says it cannot rea
 npm test
 ```
 
-The tests need MongoDB running. They use a separate database, `incidentdesk_test`, and never call the Claude API.
+The tests need MongoDB running. They use a separate database, `steadyline_test`, and never call the Claude API.
 
 ## API
 

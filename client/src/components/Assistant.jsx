@@ -91,7 +91,7 @@ function AssistantChat({ ai }) {
               {messages.length === 0 && !thinking && (
                 <>
                   <p>
-                    Ask anything about using IncidentDesk.{' '}
+                    Ask anything about using Steadyline.{' '}
                     {ai ? 'Answers come from AI and can be wrong.' : 'You get ready-made answers from the help guide.'}
                   </p>
                   <div className="assistant-suggestions">
