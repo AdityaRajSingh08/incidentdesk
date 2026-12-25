@@ -9,7 +9,6 @@ export function AuthProvider({ children }) {
 
   // The cookie is hidden from scripts, so ask the server who is logged in.
   const loadUser = useCallback(async () => {
-    setStatus('loading');
     try {
       const data = await api('/auth/me');
       setUser(data.user);
@@ -25,6 +24,13 @@ export function AuthProvider({ children }) {
     setSessionEndedHandler(() => setUser(null));
     loadUser();
   }, [loadUser]);
+
+  // The page can open before the API is ready, so keep trying until it answers.
+  useEffect(() => {
+    if (status !== 'error') return undefined;
+    const timer = setInterval(loadUser, 2000);
+    return () => clearInterval(timer);
+  }, [status, loadUser]);
 
   async function login(values) {
     const data = await api('/auth/login', { method: 'POST', body: values });

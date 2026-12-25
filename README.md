@@ -92,7 +92,7 @@ You need Node.js 22.12 or newer (22 or 24) and MongoDB running on your computer.
 npm run dev
 ```
 
-Open http://localhost:5173 and create an account. If the page says it cannot reach the server, wait a moment and select "Try again".
+Open http://localhost:5173 and create an account. If the page says it cannot reach the server, wait a moment: it connects by itself once the API has started.
 
 **Help assistant:** select "Need help?" at the bottom right. To get AI answers instead of the ready-made ones, follow the steps in `server/.env.example`.
 

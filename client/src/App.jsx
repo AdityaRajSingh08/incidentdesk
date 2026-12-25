@@ -13,7 +13,7 @@ import { NotFound } from './pages/NotFound.jsx';
 import { Register } from './pages/Register.jsx';
 
 export function App() {
-  const { status, loadUser } = useAuth();
+  const { status } = useAuth();
 
   if (status === 'loading') {
     return <main className="page"><p className="muted" role="status">Loading…</p></main>;
@@ -22,8 +22,7 @@ export function App() {
     return (
       <main className="page">
         <h1>Cannot reach the server</h1>
-        <p className="muted">Check that the API is running, then try again.</p>
-        <button type="button" onClick={loadUser}>Try again</button>
+        <p className="muted" role="status">Trying again every 2 seconds. If this stays, check that the API and MongoDB are running.</p>
       </main>
     );
   }
